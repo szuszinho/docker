@@ -23,6 +23,10 @@ nexus/
 #navidrome
 navidrome/
 
+#Home Assistant
+homeassistant/*
+!/homeassistant/docker-compose.yml
+
 #Log & PID
 *.log
 *.pid

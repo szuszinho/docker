@@ -1,0 +1,20 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: ha
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - ${HA_CONF}:/config
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ha.rule=Host(`${HA_URL}`)
+      - traefik.http.routers.ha.entrypoints=websecure
+      - traefik.http.routers.ha.tls=true
+      - traefik.http.services.ha.loadbalancer.server.port=8123
+
+networks:
+  default:
+    external: true
+    name: ${NETWORK_NAME}
