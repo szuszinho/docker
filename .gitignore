@@ -17,6 +17,9 @@ traefik/.env
 #Grafana
 traefik/grafana_data/
 
+#Nexus
+nexus/data/
+
 #Log & PID
 *.log
 *.pid
