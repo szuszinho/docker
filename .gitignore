@@ -18,8 +18,14 @@ traefik/.env
 traefik/grafana_data/
 
 #Nexus
-nexus/data/
+nexus/
+
+#navidrome
+navidrome/
 
 #Log & PID
 *.log
 *.pid
+
+._.DS_Store
+.DS_Store
