@@ -11,6 +11,7 @@ media/.env
 #Traefik
 traefik/.env
 traefik/letsencrypt
+traefik/grafana_data
 
 #Grafana
 traefik/grafana_data/
@@ -24,6 +25,7 @@ navidrome/
 #Home Assistant
 homeassistant/*
 !/homeassistant/docker-compose.yml
+!/homeassistant/.env.empty
 
 #Log & PID
 *.log
