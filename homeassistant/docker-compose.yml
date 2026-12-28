@@ -36,8 +36,12 @@ services:
     volumes:
       - ./zigbee2mqtt:/app/data
       - /run/udev:/run/udev:ro
-    ports:
-      - 8082:8080
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.z2m.rule=Host(`${Z2M_URL}`)
+      - traefik.http.routers.z2m.entrypoints=websecure
+      - traefik.http.routers.z2m.tls.certresolver=le
+      - traefik.http.services.z2m.loadbalancer.server.port=8080
     devices:
       - /dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_8632e0509645ed118e45c88f0a86e0b4-if00-port0:/dev/ttyUSB0
 
