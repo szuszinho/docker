@@ -31,6 +31,7 @@ services:
       - traefik.http.routers.sonarr.rule=Host(`${SONARR_URL}`)
       - traefik.http.routers.sonarr.entrypoints=websecure
       - traefik.http.routers.sonarr.tls=true
+      - traefik.http.routers.sonarr.tls.certresolver=le
       - traefik.http.services.sonarr.loadbalancer.server.port=8989
 
   radarr:
@@ -50,6 +51,7 @@ services:
       - traefik.http.routers.radarr.rule=Host(`${RADARR_URL}`)
       - traefik.http.routers.radarr.entrypoints=websecure
       - traefik.http.routers.radarr.tls=true
+      - traefik.http.routers.radarr.tls.certresolver=le
       - traefik.http.services.radarr.loadbalancer.server.port=7878
 
   emby:
@@ -64,8 +66,13 @@ services:
       - ${EMBY_TV}:/data/tvshows
       - ${EMBY_MOVIES}:/data/movies
       - ${EMBY_TRANSCODE}:/transcode #optional
-    ports:
-      - 8096:8096
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.emby.rule=Host(`${EMBY_URL}`)
+      - traefik.http.routers.emby.entrypoints=websecure
+      - traefik.http.routers.emby.tls=true
+      - traefik.http.routers.emby.tls.certresolver=le
+      - traefik.http.services.emby.loadbalancer.server.port=8096
     devices:
       - /dev/dri:/dev/dri #optional
     restart: unless-stopped
@@ -90,6 +97,7 @@ services:
       - traefik.http.routers.qbit.rule=Host(`${QBIT_URL}`)
       - traefik.http.routers.qbit.entrypoints=websecure
       - traefik.http.routers.qbit.tls=true
+      - traefik.http.routers.qbit.tls.certresolver=le
       - traefik.http.services.qbit.loadbalancer.server.port=8083
 
   bazarr:

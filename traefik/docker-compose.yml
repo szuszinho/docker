@@ -1,24 +1,23 @@
 services:
   traefik:
-    image: traefik
+    image: traefik:v3.8
     container_name: traefik
     ports:
       - "80:80"
       - "443:443"
+    environment:
+      - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ${TRAEFIK_YML}:/traefik.yml:ro
-      - ${TRAEFIK_CONF}:/config.yml:ro
-      - ${TRAEFIK_CA}:/ca.pem:ro
-      - ${TRAEFIK_CERT_KEY}:/cert-key.pem:ro
-      - ${TRAEFIK_CERT}:/cert.pem:ro
+      - ./letsencrypt:/letsencrypt
     labels:
       - traefik.enable=true
       - traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_URL}`) && (PathPrefix(`/api`) || PathPrefix(`/dashboard`))
       - traefik.http.routers.dashboard.tls=true
+      - traefik.http.routers.dashboard.tls.certresolver=le
       - traefik.http.routers.dashboard.entrypoints=websecure
       - traefik.http.routers.dashboard.service=api@internal
-      - traefik.http.services.dashboard.loadbalancer.server.scheme=https
     restart: unless-stopped
 
   prometheus:
@@ -31,6 +30,7 @@ services:
       - traefik.http.routers.prometheus.rule=Host(`${PROMETHEUS_URL}`)
       - traefik.http.routers.prometheus.entrypoints=websecure
       - traefik.http.routers.prometheus.tls=true
+      - traefik.http.routers.prometheus.tls.certresolver=le
       - traefik.http.services.prometheus.loadbalancer.server.port=9090
     restart: unless-stopped
 
@@ -45,9 +45,11 @@ services:
     labels:
       - traefik.enable=true
       - traefik.http.routers.grafana.rule=Host(`${GRAFANA_URL}`)
-      - traefik.http.routers.grafana.entrypoints=websecure
       - traefik.http.routers.grafana.tls=true
+      - traefik.http.routers.grafana.entrypoints=websecure
       - traefik.http.services.grafana.loadbalancer.server.port=3000
+      - traefik.http.routers.grafana.tls.certresolver=le
+      - traefik.http.routers.grafana.tls.domains[0].main=*.home.szuszi.eu
     restart: unless-stopped
   
   cadvisor:
@@ -63,6 +65,7 @@ services:
       - traefik.http.routers.cadvisor.rule=Host(`${CADVISOR_URL}`)
       - traefik.http.routers.cadvisor.entrypoints=websecure
       - traefik.http.routers.cadvisor.tls=true
+      - traefik.http.routers.cadvisor.tls.certresolver=le      
       - traefik.http.services.cadvisor.loadbalancer.server.port=8080
     restart: unless-stopped
   

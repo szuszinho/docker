@@ -9,10 +9,8 @@ media/data/
 media/.env
 
 #Traefik
-traefik/ca.pem
-traefik/cert-key.pem
-traefik/cert.pem
 traefik/.env
+traefik/letsencrypt
 
 #Grafana
 traefik/grafana_data/

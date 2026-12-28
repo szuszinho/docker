@@ -35,5 +35,12 @@ providers:
     endpoint: "unix:///var/run/docker.sock"
     exposedByDefault: false
 
-  file:
-    filename: /config.yml
+certificatesResolvers:
+  le:
+    acme:
+      email: szuszinho@yahoo.hu
+      storage: /letsencrypt/acme.json
+      dnsChallenge:
+        provider: cloudflare
+        resolvers:
+          - "1.1.1.1:53"
