@@ -23,6 +23,7 @@ services:
       - ./mqtt/data:/mosquitto/data
       - ./mqtt/log:/mosquitto/log
       - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./passwd.txt:/mosquitto/config/passwd.txt
     ports:
       - 1883:1883
       - 9001:9001
