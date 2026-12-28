@@ -8,9 +8,9 @@ This repository contains the Docker-based infrastructure for my personal home se
 
 The project includes the following stacks:
 
-- **`domoticz/`**: Docker configuration for the Domoticz home automation system, including Domoticz, an MQTT broker, and Zigbee2MQTT.
+- **`homeassistant/`**: Home Assistant with a Mosquitto MQTT broker and Zigbee2MQTT.
 - **`media/`**: Media-related containers: Emby, Sonarr, Radarr, Bazarr, Jackett, and qBittorrent.
-- **`traefik/`**: Reverse proxy and HTTPS certificate management using Traefik, with the following monitoring tools: Prometheus, Grafana, cAdvisor, and Node Exporter.
+- **`traefik/`**: Reverse proxy and HTTPS certificate management using Traefik (Let's Encrypt, Cloudflare DNS-01), with the following monitoring tools: Prometheus, Grafana, cAdvisor, and Node Exporter.
 - **`.gitignore`**: Files ignored by Git.
 - **`LICENSE`**: License information (MIT).
 
@@ -27,27 +27,32 @@ The project includes the following stacks:
    git clone https://github.com/szuszinho/docker.git
    cd docker
    ```
+
 3. **Set environment variables**:
 
-   Configure necessary environment variables in a .env files, for example:
+   Each stack has its own `.env` file. Start from the `.env.empty` template where available:
+   ```bash
+   cp homeassistant/.env.empty homeassistant/.env
+   cp media/.env.empty media/.env
+   cp traefik/.env.empty traefik/.env
+   ```
+   The Traefik stack also needs `CF_DNS_API_TOKEN` in `traefik/.env`.
 
-    ```env
-    DOMOTICZ_URL=
-    DOMOTICZ_DATA=
-    
-    EMBY_CONF=
-    EMBY_TV=
-    EMBY_MOVIES=
-    ```
-4. **Start the services**:
-   
-    Run the following commands to start the containers: 
+4. **Create the shared network** (use the value of `NETWORK_NAME`):
+   ```bash
+   docker network create proxy
+   ```
 
-    ```bash
-    docker compose -f domoticz/docker-compose.yml up -d
-    docker compose -f media/docker-compose.yml up -d
-    docker compose -f traefik/docker-compose.yml up -d
-    ```
+5. **Configure Mosquitto**:
+
+   Create `homeassistant/mqtt/mosquitto.conf` and a password file before the first start.
+
+6. **Start the services**:
+   ```bash
+   docker compose -f traefik/docker-compose.yml up -d
+   docker compose -f homeassistant/docker-compose.yml up -d
+   docker compose -f media/docker-compose.yml up -d
+   ```
 
 ## 🧩 Additional Information
 

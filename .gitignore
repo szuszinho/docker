@@ -1,9 +1,3 @@
-#Domoticz
-domoticz/data/
-domoticz/mqtt/
-domoticz/zigbeedata/
-domoticz/.env
-
 #Media
 media/data/
 media/.env
